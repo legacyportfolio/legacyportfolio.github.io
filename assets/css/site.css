@@ -368,3 +368,39 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy-2);
 .wa-float:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (max-width:480px){.wa-float span{display:none}.wa-float{padding:12px}}
 @media print{.wa-float{display:none}}
+
+/* Google Play: badge, app band, QR card and Android banner (added 2 Dec 2026) */
+.play-badge{display:inline-block;line-height:0;border-radius:10px;transition:transform .18s ease,filter .18s ease}
+.play-badge img{height:64px;width:auto;margin:-9px -9px}  /* official badge PNG includes its own clear space */
+.play-badge:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.play-badge:focus-visible{outline-offset:0}
+.play-badge.sm img{height:54px;margin:-8px -8px}
+.hero-play{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:18px}
+.hero-play .label{font:600 14px/1.3 var(--body);color:var(--ink-3)}
+.app-band{background:var(--white);color:var(--ink);overflow:hidden;position:relative;border-bottom:1px solid var(--rule)}
+.app-band::before{content:"";position:absolute;right:-8%;top:-20%;width:60%;height:140%;background:radial-gradient(closest-side,rgba(212,175,55,.14),transparent);pointer-events:none}
+.app-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:center;position:relative}
+.app-band h2{color:var(--navy)}
+.app-band h2 em{font-style:normal;color:var(--gold-ink)}
+.app-list{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.app-list li{display:flex;gap:12px;align-items:flex-start;color:var(--ink);font-size:16.5px;line-height:1.5}
+.app-list svg{width:22px;height:22px;flex:none;margin-top:1px;color:var(--gold-ink)}
+.app-cta{display:flex;align-items:center;flex-wrap:wrap;gap:18px 26px;margin-top:30px}
+.qr-card{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:10px 16px 10px 10px}
+.qr-card img{width:92px;height:92px;background:#fff;border-radius:8px;padding:5px}
+.qr-card span{font-size:14px;line-height:1.4;color:var(--ink-2);max-width:15ch}
+.app-fine{margin-top:18px;font-size:14px;color:var(--ink-3)}
+.phone-frame{justify-self:center;width:min(300px,78vw);aspect-ratio:9/16;border-radius:42px;background:#05101F;padding:11px;box-shadow:0 0 0 1px rgba(231,200,115,.25),var(--shadow-lg);transform:rotate(-3deg)}
+.phone-frame img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:32px}
+@media (max-width:900px){.app-grid{grid-template-columns:1fr}.phone-frame{transform:none;width:min(260px,70vw)}}
+@media (hover:none),(max-width:700px){.qr-card{display:none}}
+.play-card{border-color:rgba(212,175,55,.55);box-shadow:0 0 0 3px rgba(212,175,55,.12)}
+.play-card .tag{justify-self:start;font:700 11.5px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;background:var(--gold);color:var(--navy);padding:6px 9px;border-radius:6px}
+.android-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:12px;background:var(--navy);color:var(--white);border:1px solid var(--rule-navy);border-radius:16px;padding:10px 10px 10px 12px;box-shadow:var(--shadow-lg)}
+.android-bar img.ic{width:42px;height:42px;border-radius:10px;flex:none}
+.android-bar .t{flex:1;min-width:0;font-size:14px;line-height:1.3}
+.android-bar .t b{display:block;font-size:15px}
+.android-bar .t span{color:var(--on-navy-2)}
+.android-bar a.get{background:var(--gold);color:var(--navy);font-weight:800;text-decoration:none;border-radius:10px;padding:10px 14px;font-size:14px;white-space:nowrap}
+.android-bar button{background:none;border:0;color:var(--on-navy-2);font-size:22px;line-height:1;padding:6px;cursor:pointer}
+body.has-android-bar .wa-float{bottom:calc(92px + env(safe-area-inset-bottom,0px))}

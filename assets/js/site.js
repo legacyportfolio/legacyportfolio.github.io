@@ -118,6 +118,29 @@
     document.body.appendChild(wa);
   }
 
+
+  // Android visitors: a small, dismissible "Get the app" bar linking to Google Play
+  (function () {
+    var ua = navigator.userAgent || "";
+    if (!/Android/i.test(ua) || /; wv\)|LegacyPlanner/i.test(ua)) return;
+    var KEY = "lpp-android-bar-hidden", now = Date.now();
+    try { var until = Number(localStorage.getItem(KEY) || 0); if (until > now) return; } catch (e) {}
+    var bar = document.createElement("div");
+    bar.className = "android-bar";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Get the Android app");
+    bar.innerHTML = '<img class="ic" src="icon-192.png" width="42" height="42" alt="">' +
+      '<div class="t"><b>Legacy Portfolio Planner</b><span>Now on Google Play · free demo</span></div>' +
+      '<a class="get" href="https://play.google.com/store/apps/details?id=com.legacyportfolioplanner.app&referrer=utm_source%3Dwebsite%26utm_medium%3Dandroid_bar%26utm_campaign%3Dplay_launch" rel="noopener">Get app</a>' +
+      '<button type="button" aria-label="Close">×</button>';
+    bar.querySelector("button").addEventListener("click", function () {
+      bar.remove(); document.body.classList.remove("has-android-bar");
+      try { localStorage.setItem(KEY, String(now + 14 * 864e5)); } catch (e) {}
+    });
+    document.body.appendChild(bar);
+    document.body.classList.add("has-android-bar");
+  })();
+
   // Footer year
   var y = document.getElementById("year");
   if (y) y.textContent = String(new Date().getFullYear());
