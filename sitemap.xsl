@@ -19,7 +19,7 @@ td a{color:#0A2342;word-break:break-all}
 main{padding:0 16px}
 </style></head><body>
 <header><div class="w"><h1>Legacy Portfolio Planner – XML sitemap</h1>
-<p>This file tells search engines which pages to index. <a href="sitemap.html">Open the sitemap for people</a> or <a href="index.html">go to the home page</a>.</p></div></header>
+<p>This file tells search engines which pages to index. <a href="sitemap.html">Open the sitemap for people</a> or <a href="/">go to the home page</a>.</p></div></header>
 <main><div class="w"><table><thead><tr><th>Page (<xsl:value-of select="count(s:urlset/s:url)"/>)</th><th>Last updated</th></tr></thead><tbody>
 <xsl:for-each select="s:urlset/s:url"><tr><td><a href="{s:loc}"><xsl:value-of select="s:loc"/></a></td><td class="n"><xsl:value-of select="s:lastmod"/></td></tr></xsl:for-each>
 </tbody></table></div></main></body></html>
